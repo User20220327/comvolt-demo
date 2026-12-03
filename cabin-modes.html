@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COMVOLT · Energy monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101211;color:#eee;font:16px "Segoe UI",Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}.wrap{width:min(1024px,100%);margin:clamp(0px,5vh,48px) auto 0}.viewport{width:100%;aspect-ratio:1024/600;position:relative;overflow:hidden;background:#080808;border-radius:12px;box-shadow:0 14px 45px #0006}.screen{width:1024px;height:600px;transform-origin:0 0;position:absolute;display:flex;background:#080808}aside{width:156px;background:#171817;border-right:1px solid #303130;padding:28px 10px;display:flex;flex-direction:column;flex-shrink:0}.brand{font-family:Arial,sans-serif;font-size:19px;font-weight:900;letter-spacing:1px;margin:0 2px 37px;display:flex;gap:5px;align-items:center}.brand i{width:14px;height:15px;background:#91d8a6;display:inline-block;clip-path:polygon(45% 0,100% 0,68% 40%,98% 40%,12% 100%,32% 53%,0 53%)}button{border:1px solid #343434;background:#242624;border-radius:8px;padding:8px 12px}.nav{width:100%;border:0;background:none;color:#bbb;text-align:left;display:flex;align-items:center;gap:11px;height:44px;margin-bottom:5px;font-size:14px;font-weight:600}.nav.active,.sel{background:#253a2c!important;color:#abe1ba!important}.nav.active{box-shadow:inset 3px 0 #91d8a6}.ico{width:21px;height:21px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.sidefoot{margin:auto 0 1px 8px;color:#929992;font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#78bf90;margin-right:7px}.offdot{background:#777}main{width:868px;padding:25px 26px;position:relative;overflow:hidden}header,.bar,.between,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:53px;margin-bottom:15px}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.1}h2{font-size:18px}h3{font-size:15px}.muted,small{color:#bbb}.seg{display:flex;background:#191a19;padding:4px;border:1px solid #343434;border-radius:9px}.seg button{border:0;background:transparent;font-size:13px;font-weight:600;padding:7px 12px}.panel,.card{background:#1c1d20;border:1px solid #343434;border-radius:13px}.panel{overflow:hidden}.bar{padding:12px 17px;border-bottom:1px solid #313331;font-size:13px}.scan{font-size:13px;padding:6px 12px}.scan .ico{width:15px;height:15px;margin-right:5px}.chart{height:297px;position:relative;background:radial-gradient(circle,#383a385c 1px,transparent 1.1px);background-size:15px 15px}.chart svg.lines{position:absolute;inset:0;width:100%;height:100%}.wire{fill:none;stroke:#525752;stroke-width:2}.trail{fill:none;stroke:#91d8a6;stroke-width:3;stroke-linecap:round;stroke-dasharray:4 14;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}.node{position:absolute;transform:translate(-50%,-50%);width:174px;height:56px;display:flex;align-items:center;gap:10px;text-align:left;background:#242624;border:1px solid #454845;padding:7px 10px;box-shadow:0 4px 12px #0003}.node:hover,.cardbtn:hover,button:hover:not(:disabled){border-color:#6c816e}.node .ico,.tileicon{color:#91d8a6}.node strong{display:block;font-size:14px}.node small{font-size:12px}.bank{border-color:#58705d;background:#243028}.zero{min-height:220px;display:grid;place-content:center;text-align:center;gap:12px;color:#bbb}.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin-top:14px}.stat{padding:14px 18px}.stat small,.metric small{display:block;font-size:13px}.stat b{display:block;font-size:28px;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:4px 0}.stat em,.metric em{font-size:15px;color:#bbb;font-style:normal}.green{color:#91d8a6}.alert{color:#edc17e;background:#392d1e;border-color:#685039;font-size:13px}.compact{padding:24px 30px;display:flex;align-items:center;justify-content:space-around;min-height:288px}.ring{width:193px;height:193px;position:relative;display:grid;place-content:center;text-align:center}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring b{font-size:48px;color:#fff}.big{font-size:34px;margin:5px 0 14px}.quick,.tiles,.metrics{display:grid;gap:10px}.quick{grid-template-columns:repeat(3,1fr);margin-top:14px}.cardbtn,.metric{padding:16px;text-align:left}.cardbtn strong{display:block;margin:7px 0}.cardbtn small{font-size:13px}.tools{display:flex;align-items:center;gap:10px}.sub{color:#bbb;font-size:13px;margin-top:5px}.section{margin-top:12px}.group{padding:10px 13px;margin-bottom:9px}.group .between{margin-bottom:8px}.tiles{gap:6px}.channel{height:59px;display:grid;grid-template-columns:22px 1fr auto;align-items:center;text-align:left;gap:5px;padding:5px 7px;background:#252625}.channel small{font-size:10px;display:block}.channel b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.channel .switch{width:20px;height:10px;border-radius:8px;background:#515451;position:relative}.switch:after{content:"";position:absolute;left:2px;top:2px;width:6px;height:6px;background:#ccc;border-radius:50%}.on{border-color:#536d58}.on .switch{background:#5ea879}.on .switch:after{left:12px;background:#fff}.disabled,.channel:disabled{filter:grayscale(1);opacity:.48}.metrics{grid-template-columns:repeat(3,1fr);margin:14px 0}.metric b{font-size:28px;display:block;margin-top:6px}.list{display:grid;gap:8px}.list button{width:100%;padding:12px 15px;display:flex;justify-content:space-between;text-align:left}.settings{padding:14px 18px;margin:8px 0}.settings input,.settings select,.demo select{background:#242624;color:#eee;border:1px solid #484b48;border-radius:6px;padding:7px}.settings input{width:110px}.demo{margin:13px 2px 28px;color:#bbb;font-size:14px;background:#1b1d1b;padding:12px 16px;border:1px solid #343434;border-radius:10px}.demo summary{cursor:pointer}.dgrid{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;align-items:center}.demo label{display:inline-flex;gap:6px;align-items:center}.demo fieldset{border:1px solid #454845;border-radius:7px}.demo legend{font-size:12px}.demo input{accent-color:#91d8a6}.note{color:#f0c88b;font-size:13px;margin:8px 0}.scan:disabled{opacity:.65}.scroll{max-height:466px;overflow:auto}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #91d8a6;outline-offset:2px}@media(max-width:700px){.viewport{border-radius:0}.wrap{margin-top:0}}@media(prefers-reduced-motion:reduce){.trail{animation:none}}
+
+.summary-band{height:119px;display:grid;grid-template-columns:1.18fr .98fr 1fr;align-items:center;background:linear-gradient(105deg,#252d27 0,#202320 38%,#1d1d1d 68%);border:1px solid #343834;border-radius:14px;margin-bottom:14px;padding:0 22px;gap:18px}
+.summary-cell{min-width:0;border-left:1px solid #393c39;padding-left:26px}.summary-cell small,.soc-copy small{color:#bbc0bb;font-size:13px;display:block;margin-bottom:5px}
+.summary-cell b{font-size:34px;line-height:1.1;letter-spacing:-1.4px;font-weight:600;font-variant-numeric:tabular-nums}.summary-cell b span{font-size:18px;letter-spacing:0;color:#c2c6c2;font-weight:500}.summary-cell .qual{display:block;color:#b2b7b2;font-size:12px;margin-top:4px}
+.soc-summary{display:flex;align-items:center;gap:14px;min-width:0;background:transparent;border:0;text-align:left;padding:0}.soc-summary svg{width:78px;height:78px;flex-shrink:0}.soc-copy strong{display:block;font-size:21px;letter-spacing:-.5px}.soc-copy .green{display:block;margin-top:5px;font-size:13px}
+.flow-board{border:1px solid #303330;border-radius:14px;background:#191b19;overflow:hidden}.flow-head{display:flex;align-items:center;justify-content:space-between;padding:15px 21px 11px}.flow-head h2{font-size:18px;font-weight:600;letter-spacing:-.4px}.flow-head .tools{font-size:12px;color:#b8bdb8}.flow-head .scan{height:30px;background:transparent}.flow-columns{margin:0 21px;border-top:1px solid #303330;padding-top:12px;display:grid;grid-template-columns:repeat(3,1fr);color:#a7ada7;font-size:11px;font-weight:600;letter-spacing:1.15px;text-transform:uppercase}.flow-columns span:nth-child(2){text-align:center}.flow-columns span:last-child{text-align:right}
+.flow-board .chart{height:250px;background:none}.flow-board .node{background:#1d201e;border:0;box-shadow:none;border-radius:9px;width:192px;height:52px;padding:6px 12px;gap:10px}.flow-board .node.core{background:#282c29;box-shadow:inset 0 0 0 1px #3a403b}.flow-board .node.bank{background:#29362d;box-shadow:inset 0 0 0 1px #415a48}
+.flow-board .node:hover{background:#303832}.node .sig{width:33px;height:33px;display:grid;place-items:center;background:#282e29;border-radius:9px;flex-shrink:0}.node .sig .ico{width:21px;height:21px}.node .copy{display:block;min-width:0}.flow-board .node strong{font-size:15px;letter-spacing:-.2px;font-weight:600}.flow-board .node small{font-size:12px;color:#b5bcb5;display:block;margin-top:2px}.wire.active-wire{stroke:#647969}.flow-board .wire{stroke-width:1.65}.pulse{fill:#78bf90}@media(prefers-reduced-motion:reduce){.pulse{display:none}}
+
+.network{height:375px;position:relative;background:linear-gradient(180deg,#191b19,#171917);border-top:1px solid #313531}
+.network .lines,.rails .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.station{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;text-align:left;background:#232623;border:1px solid #363b36;padding:9px 12px;border-radius:11px}.station>.ico,.endpoint .ico,.junction .ico{color:#91d8a6}.station strong,.station small{display:block}.station strong{font-size:15px}.station small{font-size:12px;color:#b8c0b9;margin-top:3px}.station.converter{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+.station.battery-hub{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:4px;background:linear-gradient(120deg,#2a382d,#202a22);border-color:#4d6553;padding:13px 17px}.hub-top{display:flex;align-items:center;gap:9px}.hub-top svg{width:61px;height:61px}.hub-top small{color:#c2c6cb}.hub-power{color:#bbb}.hub-power b{font-size:32px;letter-spacing:-1px;color:#eee}.hub-time{border-top:1px solid #435045;padding-top:8px;font-size:12px;color:#bdc6be;display:flex;justify-content:space-between}.hub-time b{color:#eee}
+.branch{margin-bottom:12px;background:#1b1e1b;border:1px solid #343934;border-radius:12px}.branch-head{display:flex;align-items:center;justify-content:space-between;margin:9px 16px 0}.branch-head strong{font-size:14px}.branch-head small{font-size:12px}.rails{height:94px;position:relative}.endpoint,.junction{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:9px;height:29px;background:#272b27;border-radius:7px;padding:0 10px;font-size:14px}.endpoint{width:195px}.endpoint b{font-size:12px;font-weight:500;margin-left:auto;color:#c4cbc5}.junction{left:290px;top:47px;width:226px;justify-content:center;border:1px solid #465a49;background:#273229;font-weight:600}.unit-list{display:grid;grid-template-columns:1fr 1fr}.unit-list button{min-height:58px;align-items:center}.screen main{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#465146 transparent}.branch~.group .channel{height:52px}
+
+body,.screen{background:#121315}aside{background:#191a1d}.nav.active,.sel{background:#333539!important;color:#fff!important}
+.flow-board,.branch{background:#1c1d20;border-color:#34363a}.flow-head{padding:16px 20px}.roles{display:grid;grid-template-columns:20% 24% 33% 23%;text-align:center;color:#aeb1b7;border-top:1px solid #34363a;padding-top:16px;font:600 10px Arial;letter-spacing:1.6px;text-transform:uppercase}
+.network{background:transparent;border:0}.station,.endpoint,.junction{background:#27282b;border-color:#414349}.station>.ico,.endpoint .ico,.junction .ico,.tileicon{color:#c2c6cb}.station{gap:7px;padding:8px 10px}.station strong{font-size:14px}.station small{color:#c4c7cb}.station.battery-hub{background:#303237;border-color:#51545b}.hub-time{border-color:#515359}.wire.active-wire{stroke:#82868b}.pulse{fill:#78bf90}.station.converter{flex-direction:row;align-items:center}
+.endpoint{height:29px}.branch~.group .channel{height:64px}.channel{position:relative;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:1px 5px;padding:6px 9px;background:#27282b;border-color:#3b3d41}.channel{grid-template-columns:25px minmax(0,1fr) auto}.channel>.ico{display:block;grid-area:1/1/3/2;width:22px;height:22px;color:#bdc1c6}.channel.on>.ico{color:#e5e7e9}.channel>span:first-of-type{grid-column:2/-1;grid-row:1;min-width:0}.channel-reading{grid-area:2/2}.channel .switch{grid-area:2/3}.channel small{color:#bfc1c4}.channel b{font-size:14px}.channel-reading{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;line-height:17px}.channel-reading em{font:11px Arial;color:#bfc1c4}.channel .switch{justify-self:end}.channel.on{border-color:#414348}.channel:disabled{opacity:.62}
+.roles{grid-template-columns:20% 58% 22%}.grouped .housing{position:absolute;pointer-events:none;left:21.1%;right:24.8%;bottom:6%;top:3%;border:1px solid #526258;border-radius:15px;background:linear-gradient(125deg,#262d29,#222625 65%);padding:12px 14px;color:#cdd7d0}.housing strong,.external-label{font:600 12px "Segoe UI",Arial,sans-serif;letter-spacing:.3px}.external-label{fill:#c4c7c8}.grouped .battery-hub{padding:9px 12px}.grouped .hub-top svg{width:47px;height:47px}.grouped .hub-power b{font-size:30px}.grouped .hub-time{padding-top:5px}.grouped .station.converter{background:#303533}.grouped .hub-top svg{width:62px;height:62px}.grouped .hub-top svg text{font-size:18px;font-weight:700}.grouped .hub-power b{font-size:32px}.grouped .hub-time{justify-content:flex-start}.grouped .station:is([data-act="go:inv"],[data-act="go:conv"]){border-color:transparent;background:transparent}.grouped .station:is([data-act="go:inv"],[data-act="go:conv"]):hover{border-color:#66726b}.grouped .station small{font-variant-numeric:tabular-nums}
+main:has(.energy-summary){background:#17191b;padding-top:16px}main:has(.energy-summary) header{height:48px;margin-bottom:10px}main:has(.energy-summary) h1{font:600 26px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.8px}
+.energy-summary{display:grid;grid-template-columns:1.06fr 1fr 1fr;background:#222628;border:1px solid #383e40;border-radius:12px;padding:14px 2px;margin-bottom:10px}.energy-summary>div,.summary-soc{min-width:0;padding:0 24px;text-align:left;background:transparent;border:0}.energy-summary>div{border-left:1px solid #454a4a}.energy-summary span{display:block;font-size:14px;color:#c1c7c5}.energy-summary strong{display:block;margin-top:2px;font:600 36px/1.1 "Segoe UI",Arial,sans-serif;color:#f4f5f2;letter-spacing:-1.3px;font-variant-numeric:tabular-nums}.energy-summary small{margin-left:4px;font-size:19px;color:#bcc4be;letter-spacing:0}.summary-soc>i,.summary-soc>i>i{display:block;height:4px;border-radius:3px}.summary-soc>i{max-width:125px;background:#404744;margin-top:5px}.summary-soc>i>i{background:#5ea879}
+.customer-flow{background:#1c1e20;border:1px solid #323638}.customer-flow .roles{padding-top:10px;border:0;font-size:10px;color:#b5bcb8}.customer-flow .grouped{width:814px;zoom:.92;margin:auto;background:transparent}.customer-flow .housing{border-color:#47534c;background:#252a27}.customer-flow .station{background:#282b2d;border-color:#373c3e;gap:7px}.customer-flow .station small{color:#e0e4df;font-size:15px;font-weight:600}.customer-flow .station strong{font-weight:550}.customer-flow .wire.active-wire{stroke:#737f77}.customer-flow .pulse{fill:#75ac87}.customer-flow .station.battery-hub{justify-content:center;align-items:center;gap:12px;background:transparent;border:0}.pack-symbol{position:relative;display:flex;align-items:stretch;gap:4px;padding:5px;width:79px;height:36px;border-radius:5px;border:2px solid #a7b7ab}.pack-symbol:after{content:'';position:absolute;right:-6px;top:10px;width:4px;height:12px;background:#a7b7ab;border-radius:1px}.pack-symbol{background:#353d38}.pack-symbol i{height:100%;background:#598a69;border-radius:1px}.pack-symbol b{position:absolute;inset:0;display:grid;place-items:center;color:white;font:600 17px Arial;text-shadow:0 1px 2px #25342b}
+.customer-flow .grouped .station:is([data-act="go:inv"],[data-act="go:conv"],[data-act="go:bat"]){border:1px solid #48504b;background:#292e2b}.customer-flow .housing strong{display:inline-block;position:relative;z-index:1;background:#252a27;padding-right:5px;pointer-events:none}.customer-flow .customer-battery{flex-direction:column;align-items:center;justify-content:center;gap:6px;border-color:#4e6556;background:#272f2a}.customer-flow .customer-battery small{font-size:12px;color:#b0c2b4}.energy-summary.pair{grid-template-columns:1fr 1fr}.pair>div:first-child{border:0}.review>*:not(svg){position:absolute}.assembly{inset:22px 195px 24px 220px;border:1px solid #46544a;border-radius:16px;background:#242a27}.assembly span{display:block;margin:13px 17px;color:#b9c3bc;font-size:12px}.review button{color:#ededed}.review .feed,.review .output-node{background:#272a2c;border:1px solid #3c4141;border-radius:9px}.review .feed button{width:100%;height:45px;display:flex;align-items:center;gap:7px;border:none;background:none;padding:4px 8px;font-size:13px}.feed button+button{border-top:1px solid #404642}.review .feed b{margin-left:auto;font-size:12px;white-space:nowrap}.review .ico{width:17px;height:17px;color:#bec9c0}.review .inverter-part,.review .battery-part{background:none;border:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}.review .inverter-part{font-weight:650}.review .battery-part{flex-direction:column;justify-content:flex-start}.battery-body{position:relative;display:grid;place-items:center;border:2px solid #98ab9e;border-radius:8px;width:100%;height:63px;overflow:hidden;background:#333c36}.battery-body i{position:absolute;inset:0 auto 0 0;background:#356645}.battery-body b{position:relative;font:600 29px "Segoe UI",Arial,sans-serif}.battery-part strong{font-size:14px}.review .output-node{display:flex;align-items:center;gap:10px;text-align:left}.output-node b{display:block}.review .lines{z-index:0;pointer-events:none}.review .inverter-part{justify-content:flex-start;padding-left:4px}.input-motion{fill:none;stroke:#75ac87;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 35.9;pointer-events:none}@media(prefers-reduced-motion:reduce){.input-motion{display:none}}.review .feed button{font-size:16px;gap:6px}.review .feed b{font-size:16px;font-variant-numeric:tabular-nums}.review .assembly span{font-size:15px}.review .output-node{font-size:17px}.review .output-node b{font-size:20px}.review .inverter-part,.review .battery-part strong{font-size:17px}.review .battery-part{gap:6px}.soc-dial{display:grid;place-items:center;position:relative;width:104px;height:104px;flex:none}.soc-dial svg{width:100%;height:100%;position:absolute;inset:0}.soc-dial b{font:650 34px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-1px}.soc-dial em{font-size:17px;font-style:normal;letter-spacing:0}.review .feed button span{white-space:nowrap}.hero-flow .assembly{inset:6px 211px 6px 211px}.hero-flow .assembly span{margin:9px 15px;font-size:13px}.hero-flow .soc-dial{width:200px;height:200px}.hero-flow .soc-dial b{font-size:61px}.hero-flow .soc-dial em{font-size:26px}.hero-flow .power-tile{display:flex;align-items:center;gap:14px;text-align:left;border-radius:10px;background:#292c2c;border:1px solid #404542;padding:6px 12px}.hero-flow .power-tile .ico{width:33px;height:33px;color:#c3cfc7}.hero-flow .power-tile small,.hero-flow .power-tile strong{display:block}.hero-flow .power-tile small{font:500 13px/1.15 "Segoe UI",Arial,sans-serif;color:#bac3be}.hero-flow .power-tile strong{font:650 29px/1.1 "Segoe UI",Arial,sans-serif;color:#f4f6f3;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.hero-flow .power-tile em{font:500 16px "Segoe UI",Arial,sans-serif}.hero-flow .battery-part strong{font-size:16px}.hero-flow .load-tile{gap:12px}.hero-flow .load-tile .ico{width:39px;height:39px}.hero-flow .load-tile strong{font-size:32px}.hero-flow .battery-part{gap:2px}.hero-flow .ttg-reading{color:#b9c6bc;font-size:13px;line-height:18px;white-space:nowrap}.hero-flow .ttg-reading b{color:#edf1eb;font-size:15px}.hero-flow .battery-part strong{font-size:14px;line-height:18px}.net-reading{display:flex;align-items:baseline;gap:14px;padding:0 4px 10px;color:#c4cdc7}.net-reading strong{font:600 30px/1.15 "Segoe UI",Arial,sans-serif;color:#f1f4f1}.net-reading small{font-size:16px}.customer-flow .hero-flow{height:432px;zoom:.97}.hero-flow .assembly{inset:5px 201px 7px 201px}.hero-flow .soc-dial{width:248px;height:248px}.hero-flow .soc-dial b{font-size:72px}.hero-flow .soc-dial em{font-size:31px}.hero-flow .battery-part{gap:4px}.hero-flow .ttg-corner{right:218px;bottom:22px;text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}.ttg-corner span,.ttg-corner b{display:block}.ttg-corner span{font:500 14px/1.4 "Segoe UI",Arial,sans-serif;color:#bdc8bf}.ttg-corner b{font:650 24px/1.15 "Segoe UI",Arial,sans-serif;color:white}.hero-flow .battery-part strong{font-size:15px}.hero-flow .assembly{top:8px;bottom:10px}.hero-flow .power-tile,.hero-flow .load-tile{padding:5px 8px;gap:7px}.hero-flow .power-tile .ico{width:42px;height:42px}.hero-flow .load-tile .ico{width:46px;height:46px}.hero-flow .power-tile strong{font-size:40px;letter-spacing:-1.5px;white-space:nowrap}.hero-flow .load-tile strong{font-size:44px}.hero-flow .power-tile[data-wide=true] strong{font-size:32px}.hero-flow .power-tile em{font-size:16px}.hero-flow .inverter-part .ico{width:23px;height:23px}.hero-flow .soc-dial{width:268px;height:268px}.hero-flow .soc-dial b{font-size:88px}.hero-flow .soc-dial em{font-size:38px}.hero-flow .ttg-corner{bottom:16px;right:213px}.hero-flow .ttg-corner b{font-size:30px}.hero-flow .battery-part strong{font-size:16px}.net-reading strong{font-size:36px}.pdu-channel{display:flex;align-items:stretch;border:1px solid #414744;border-radius:9px;background:#262929;min-width:0;min-height:62px}.pdu-channel button{border:0;background:transparent}.channel-data{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px}.channel-data .ico,.icon-bank .ico{width:28px;height:28px}.channel-data strong{font-size:20px;white-space:nowrap}.channel-data small{font-size:13px}.channel-toggle{width:45px;display:grid;place-content:center;padding:0}.channel-toggle i{width:28px;height:15px;border-radius:10px;background:#555957;padding:2px;display:block}.channel-toggle i:after{content:'';display:block;background:white;width:11px;height:11px;border-radius:50%}.on .channel-toggle i{background:#338558}.on .channel-toggle i:after{margin-left:13px}.pdu-channel:has(:disabled){opacity:.5}.icon-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.icon-bank button{width:54px;height:48px}.icon-bank [aria-pressed=true]{background:#28553b;border-color:#78aa89}.dashbrand{display:inline-flex;align-items:center;gap:9px;font-size:26px;letter-spacing:.04em;margin:0;padding:0}.dashbrand i{width:22px;height:25px}
+.nav[data-act="go:dc"],.nav[data-act="go:ac"]{font-size:17px}.nav[data-act="go:dc"] svg,.nav[data-act="go:ac"] svg{width:26px;height:26px}
+.pdu-channel{transition:background .14s,border-color .14s}.pdu-channel.on{background:#234532;border-color:#467555}.pdu-channel:has(.channel-toggle:active),.pdu-channel.waiting{background:#496252}.pdu-channel .channel-data svg{width:30px;height:30px}
+.device-tabs{margin:6px 0 12px}.machine-flow{display:flex;align-items:center;gap:8px;padding:14px;margin-bottom:12px}.machine-flow span{flex:1}.machine-flow small,.field small{display:block;color:#b9c4be}.machine-flow b{display:block;font-size:21px}.machine-flow i{color:#89bc99;font-style:normal}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;justify-content:space-between;align-items:center;gap:8px}.field input,.field select{width:85px}.device-tabs .sel{background:#315540}.dgrid fieldset select{max-width:100%}.device-note{margin:8px 0;color:#b8c9bf}
+.machine-ports{flex:1.3;display:grid;gap:7px}.machine-ports>div,.machine-node{display:flex;align-items:center;gap:14px}.terminal em{font-size:14px;font-style:normal}.machine-flow .terminal{min-width:94px}.source-readings{grid-template-columns:repeat(4,1fr)}#device-settings button{margin-top:12px}.guard{margin:8px 0;padding:12px 16px}.guard summary{cursor:pointer}.guard form{margin-top:9px}.guard-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.guard input[type=number]{width:76px}.guard input[type=checkbox]{width:auto}.pdu-channel.flagged{border-color:#b38a52}.guard button{min-height:34px}.cabin{display:grid;gap:13px}.cabin-heading,.scene-select{display:flex;align-items:center;justify-content:space-between;gap:5px}.cabin h2,.cabin h3{margin:0}.cabin h2{font-size:26px}.cabin small{color:#b8c6bc}.scene-select{background:#202822;padding:4px;border-radius:12px}.scene-select button{min-width:100px}.scene-select span{margin-right:7px}.scene-select [aria-pressed=true],.cabin-switch[aria-pressed=true]{background:#284c38;border-color:#608169}.cabin-gauges{display:grid;grid-template-columns:4fr 5fr;gap:12px}.cabin-gauges button,.cabin-switch{border:1px solid #404a43;background:#222925;border-radius:14px;text-align:left;padding:14px 19px}.cabin-pack{display:grid;gap:5px}.cabin-pack>b{font-size:52px;line-height:1}.cabin-pack em{font-size:23px;font-style:normal}.cabin-gauges i{display:block;height:6px;background:#424d46;border-radius:8px}.cabin-gauges i>i{background:#94ba9f}.cabin-water>span{display:grid;grid-template-columns:112px 1fr 44px;gap:9px;align-items:center;margin-top:6px}.cabin-water b{text-align:right}.cabin-switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cabin-switch{display:grid;gap:5px;padding:10px}.cabin-switch strong{overflow-wrap:anywhere}.cabin-switch:disabled{opacity:.7}.cabin-switch small{font-size:14px}.cabin-heading h3 small{font-weight:400;font-size:14px;margin-left:8px}</style>
+<div class="wrap"><div class="viewport"><div class="screen"><aside><div class="brand"><i></i>COMVOLT</div><nav></nav><div class="sidefoot" id="side"></div></aside><main></main></div></div><details class="demo"><summary>Prototype controls · Simulated bus</summary><div class="dgrid"><label>Scenario <select id="preset"><option value="all">Full system · four inputs</option><option value="second">Unit 2 only · solar</option><option value="first" selected>Single system · shore + DC inputs</option><option value="idle">Online · idle</option><option value="empty">All offline</option><option value="custom" disabled>Custom</option></select></label><button data-act="scan" class="scan">Scan devices</button><small>Choose devices, then scan to update the screen.</small></div><div id="checks" class="dgrid"></div></details></div>
+<script>
+const glyph={home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',dc:'M3 8h18M3 15h4m3 0h4m3 0h4',ac:'M2 13q5-14 10 0t10 0',conv:'M3 7h17l-4-4m5 14H4l4 4',inv:'M3 4h18v16H3z M5 13q3-7 7 0t7 0',bat:'M2 6h18v12H2z M22 10v4 M5 9v6m4-6v6m4-6v6',water:'M12 2s-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z',set:'M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6',sun:'M12 7a5 5 0 1 0 .1 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',shore:'M7 2v6m10-6v6M5 8h14v2a7 7 0 0 1-6 7v5h-2v-5a7 7 0 0 1-6-7z',alt:'M3 11l2-6h13l3 6v7H3z M5 18v3m14-3v3M6 13h2m8 0h2',scan:'M20 8a8 8 0 1 0 0 8M20 3v5h-5',lamp:'M8 15a6 6 0 1 1 8 0l-1 3H9z M10 21h4'};
+glyph.ev='M4 21V4h11v17M2 21h15M7 7h5v5H7z M16 6l4 4v7q0 3-3 1v-4h-2';
+const icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyph[k]+'"/></svg>';
+const labels={home:'Dashboard',dc:'DC PDU',ac:'AC PDU',conv:'DC/DC',inv:'Inverters',bat:'Battery',water:'Water',set:'Settings'}, limits={dc:2,ac:2,conv:4,inv:4,bat:6}, sources=['shore','sun','alt','ev'],srcNames={shore:'Shore power',sun:'Solar',alt:'Alternator',ev:'EV charger'};
+const grids=id=>Array.from({length:limits[id]},(_,i)=>i+1),clone=x=>JSON.parse(JSON.stringify(x)),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function read(key,d){try{return JSON.parse(localStorage.getItem('cv-ui-'+key))??d}catch{return d}}function save(k,v){try{localStorage.setItem('cv-ui-'+k,JSON.stringify(v))}catch{}}
+function profile(p){let s={dc:[],ac:[],conv:[],inv:[],bat:[],shore:false,sun:false,alt:false,idle:p==='idle'};s.models=[0,1,2,3,4];s.ports={shore:[1,2,4],sun:[1,2],alt:[1,3],ev:[2]};s.bms='managed';if(p==='empty')return s;for(const k in limits)s[k]=p==='second'?[2]:p==='first'?[1]:grids(k);s.ev=['idle','all'].includes(p);s.shore=p!=='second';s.sun=p!=='empty';s.alt=['idle','all','first'].includes(p);return s}
+let simulatedSystemSoc=77;
+let draft=profile('first'),bus=clone(draft),mode=new URLSearchParams(location.search).get('view')==='cabin'?'simple':read('mode','simple'),page='home',unit=null,busy=false,notice='',alertDemo=false;
+let cabinMode=read('cabin-mode','Normal'),showAllLoads=false;
+let channels={},running=[false,true,false,false,true],params={},names=read('names',{}),waters=read('water',['Fresh water','Grey water','Hot water','Other']), waterPct=[82,34,67,50];
+const kinds={1:'Inverter / charger',2:'Solar inverter / charger',3:'Standalone inverter',4:'Grid-interactive inverter'};
+Object.assign(glyph,{
+ pendant:'M12 2v5M5 14l4-7h6l4 7z M10 17q2 3 4 0',
+ pump:'M5 11h4V8h6v3h4v8H5z M2 13h3m14 0h3M10 5h4m-2 0v3 M12 12s-2 2-2 3a2 2 0 0 0 4 0c0-1-2-3-2-3z',
+ fan:'M10 10C5 2 16 0 15 6l-1 4 M14 11c10-2 8 9 3 6l-4-3 M11 14c-3 10-11 3-6 0l5-2 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0z',
+ awning:'M3 5h15l3 8H6z M3 5v15m5-4 1 3m4-3 1 3m4-3 1 3',
+ usb:'M3 7h18v10H3z M6 10h12v4H6z',
+ fridge:'M6 3h12v18H6z M6 10h12 M9 6v2m0 5v3',
+ aux:'M5 5h14v14H5z M8 12h8m-4-4v8',
+ outlet:'M4 3h16v18H4z M8 8v4m8-4v4m-5 3h2',
+ heater:'M6 4h12v15H6z M9 19v3m6-3v3 M12 7c0 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-4-3-6z',
+ cooler:'M3 5h18v10H3z M6 12h12 M7 17l-1 3m6-3v4m5-4 1 3',
+ stove:'M3 11h16v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M19 12l3-2 M7 8c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5',
+ microwave:'M2 5h20v14H2z M5 8h10v8H5z M18 9h1m-1 4h1'
+});
+const channelIcons={dc:['lamp','pendant','pump','fan','awning','usb','fridge','aux'],ac:['outlet','heater','cooler','stove','microwave','aux']};
+const namesDC=['Cabin lights','Galley lights','Water pump','Vent fan','Awning light','USB outlets','Fridge','Auxiliary'],namesAC=['Outlets','Water heater','Air conditioner','Galley','Microwave','Auxiliary'];
+for(const k of ['dc','ac'])for(const id of grids(k))channels[k+id]=Array.from({length:k==='dc'?8:6},(_,j)=>j<2&&id===1);
+const simulatedLoads={},eventsByChannel={},rules=read('pdu-rules-v1',{}),budgets=read('pdu-budgets-v1',{ac:3600,dc:1200});
+const channelWatts={dc:[18,24,60,32,12,36,75,15],ac:[95,800,650,350,900,120]};
+function measured(k,id,j,s){
+ if(!bus[k].includes(id))return null;
+ return s[k] && channels[k+id][j] ? loadW(k,id,j) : 0;
+}
+function displayType(k){return k==='conv'?'DC/DC':k==='inv'?'Inverter':k==='bat'?'Battery':labels[k]}
+function state(){let solar=matches('sun').length>0,alt=matches('alt').length>0,shore=matches('shore').length>0;
+let ev=matches('ev').length>0;
+let supply=Object.fromEntries(sources.map(k=>[k,matches(k).reduce((sum,id)=>sum+portWatts(k,id),0)]));
+let dcDemand=bus.dc.reduce((a,i)=>a+channels['dc'+i].reduce((sum,on,j)=>sum+(on?loadW('dc',i,j):0),0),0);
+let acDemand=bus.ac.reduce((a,i)=>a+channels['ac'+i].reduce((sum,on,j)=>sum+(on?loadW('ac',i,j):0),0),0);
+let ac=!bus.idle&&(shore||(bus.bat.length&&bus.inv.some(i=>running[i])))&&bus.inv.length?acDemand:0;
+let dc=!bus.idle&&(bus.bat.length||supply.ev+supply.sun+supply.alt+supply.shore>0)?dcDemand:0;
+let net=bus.bat.length?supply.ev+supply.sun+supply.alt+supply.shore-dc-ac:0;
+return {soc:bus.bat.length?simulatedSystemSoc:null,ev,solar,alt,shore,supply,dc,ac,net,ttg:net>0?'2h 18m to full':net<0?'8h 42m left':'—',status:net>0?'Charging':net<0?'Discharging':bus.bat.length?'Idle':'Offline'}}
+const total=()=>Object.keys(limits).reduce((n,k)=>n+bus[k].length,0);
+const btn=(a,text,cl='')=>'<button data-act="'+a+'" class="'+cl+'">'+text+'</button>';
+const scan=()=>'<button class="scan" data-act="scan" '+(busy?'disabled':'')+'>'+icon('scan')+(busy?'Scanning…':'Scan')+'</button>';
+const hdr=(title,right='',sub='')=>'<header><div><h1>'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div><div class="tools">'+right+'</div></header>';
+const bar=(txt)=>'<div class="bar"><span><i class="dot '+(!total()?'offdot':'')+'"></i>'+txt+'</span>'+scan()+'</div>';
+const zero=t=>'<div class="zero"><strong>'+t+'</strong><span>Scan to discover connected devices.</span></div>';
+const metric=(l,v,u='')=>'<div class="card metric"><small>'+l+'</small><b>'+v+' <em>'+u+'</em></b></div>';
+const tile=(k,l,s)=>btn('go:'+k,'<span class="tileicon">'+icon(k)+'</span><strong>'+l+'</strong><small>'+s+' ›</small>','card cardbtn');
+function home(){let s=state(),b=bus.bat.length;let toggle='<div class="seg">'+btn('mode:flow','Energy Flow',mode==='flow'?'sel':'')+btn('mode:simple','Simple',mode==='simple'?'sel':'')+'</div>';
+let html=hdr('<span class="brand dashbrand"><i></i>COMVOLT</span>',(alertDemo&&bus.bat.includes(2)?btn('alarm','Battery alert · 1 pack','alert'):'')+toggle+(mode==='flow'?scan():''));
+if(mode==='simple')return html+cabinHome(s);
+ return html+'<div class="net-reading"><span>'+s.status+'</span><strong>'+(b?Math.abs(s.net).toLocaleString('en-US')+' <small>W</small>':'—')+'</strong></div><section class="flow-board customer-flow">'+(total()?reviewFlow(s):zero('No devices online'))+'</section>'}
+
+function cabinChannels(){
+ return ['dc','ac'].flatMap(k=>bus[k].flatMap(id=>channels[k+id].map((on,j)=>({k,id,j,on,key:k+id+'-'+j}))));
+}
+function selectScene(next){
+ if(busy||next===cabinMode||!['Normal','Comfort','Sleep'].includes(next))return;
+ meterTick();pending.clear();cabinMode=next;save('cabin-mode',next);enforcePdu();
+ if(next==='Comfort')for(const c of cabinChannels())if(!c.on&&rule(c.k,c.id,c.j).comfort)toggleChannel(c.k,c.id,c.j);
+ render();
+}
+function cabinHome(s){
+ const rows=cabinChannels(),allOn=rows.filter(c=>c.on).length;
+ const favorites=rows.filter(c=>c.id===1&&(c.k==='dc'?[0,2,3]:[1]).includes(c.j));
+ const list=showAllLoads?rows:(favorites.length?favorites:rows.slice(0,4));
+ const modeNames={Normal:'Manual control',Comfort:'Your comfort switches',Sleep:'Quiet loads off'};
+ const modes=Object.keys(modeNames).map((n,i)=>'<button aria-pressed="'+(n===cabinMode)+'" data-act="scene:'+n+'"><span aria-hidden="true">'+['☀','⌂','☾'][i]+'</span>'+n+'</button>').join('');
+ const switches=list.map(c=>{
+ const name=names[c.key]||(c.k==='dc'?namesDC:namesAC)[c.j],locked=cabinMode==='Sleep'&&rule(c.k,c.id,c.j).sleep;
+ const status=pending.has(c.key)?'Pending…':locked?'Sleep · Off':eventsByChannel[c.key]?.trip?'Tripped':c.on?'On':'Off';
+ return '<button class="cabin-switch" data-act="ch:'+c.k+':'+c.id+':'+c.j+'" aria-pressed="'+c.on+'" '+(busy||locked||pending.has(c.key)?'disabled':'')+'>'+icon(chosenIcons[c.key]||channelIcons[c.k][c.j])+'<strong>'+esc(name)+'</strong><small>'+status+(showAllLoads?' · '+c.k.toUpperCase()+c.id+' / '+(c.j+1):'')+'</small></button>';
+ }).join('');
+ return '<section class="cabin"><div class="cabin-heading"><h2>My cabin</h2><div class="scene-select">'+modes+'</div></div>'+
+ '<div class="cabin-gauges"><button class="cabin-pack" data-act="go:bat" '+(!bus.bat.length?'disabled':'')+'><span>House battery</span><b>'+(s.soc??'—')+(s.soc!=null?'<em>%</em>':'')+'</b><i><i style="width:'+(s.soc||0)+'%"></i></i><small>'+esc(s.ttg==='—'?s.status:s.ttg)+'</small></button>'+
+ '<button class="cabin-water" data-act="go:water"><strong>Water tanks</strong>'+waters.map((name,i)=>'<span>'+esc(name)+'<i><i style="width:'+waterPct[i]+'%"></i></i><b>'+waterPct[i]+'%</b></span>').join('')+'</button></div>'+
+ '<div class="cabin-heading"><h3>Switches <small>'+allOn+' on · '+(rows.length-allOn)+' off</small></h3>'+btn('all-loads',showAllLoads?'Show favorites':'View all ('+rows.length+')')+'</div><div class="cabin-switches">'+(switches||'No PDU online')+'</div></section>';
+}
+const routeLengths = new Map();
+function flowLine(d, watts) {
+ const wire = '<path class="wire '+(watts?'active-wire':'')+'" d="'+d+'"/>';
+ if (!watts) return wire;
+ if (!routeLengths.has(d)) {
+  const measure = document.createElementNS('http://www.w3.org/2000/svg','path');
+  measure.setAttribute('d',d);
+  routeLengths.set(d,measure.getTotalLength());
+ }
+ const length = routeLengths.get(d);
+ const count = Math.max(2,Math.round(length/42));
+ const duration = length/46;
+ const points = watts < 0 ? '1;0' : '0;1';
+ let dots = '';
+ for (let i=0;i<count;i++) {
+  const offset = -(i+0.5)*duration/count;
+  dots += '<circle class="pulse" r="2.5"><animateMotion path="'+d+'" dur="'+duration+'s" begin="'+offset+'s" repeatCount="indefinite" calcMode="linear" keyPoints="'+points+'" keyTimes="0;1"/></circle>';
+ }
+ return wire+dots;
+}
+function reviewFlow(s){
+ const inv=bus.inv.length>0,bat=bus.bat.length>0,paths=[],items=[];
+ const connected={shore:s.shore,ev:s.ev,sun:s.solar,alt:s.alt};
+ const inputs=['shore','ev','sun','alt'].filter(k=>connected[k]);
+ function wire(d,w){paths.push(flowLine(d,w))}
+ function at(x,y,w,h){return 'style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"'}
+ function tile(k,label,w,act,x,y,height=96){
+  items.push('<button class="power-tile '+(height>96?'load-tile':'')+'" '+at(x,y-height/2,183,height)+' data-act="'+act+'" data-wide="'+(w>=1000)+'">'+icon(k)+'<span><small>'+label+'</small><strong>'+w.toLocaleString('en-US')+' <em>W</em></strong></span></button>');
+ }
+ if(inv||bat||bus.conv.length)items.push('<div class="assembly"><span>Our system</span></div>');
+ const cy=258,cx=394,r=133;
+ const levels={ev:-96,sun:10,alt:116};
+ inputs.forEach((k,i)=>{
+  const shore=k==='shore',dy=levels[k]||0,targetY=shore?56:cy+dy;
+  const y=targetY;
+  tile(k==='ev'&&bus.highPV?'sun':k,k==='ev'&&bus.highPV?'Solar':srcNames[k],s.supply[k],'src:'+k,6,y);
+  const end=shore?334:cx-Math.sqrt(r*r-dy*dy);
+  if(k==='ev'&&bus.highPV){if(inv)wire('M189 '+y+' H236 V72 H334',s.supply.ev)}else if(shore?inv:bat)wire('M189 '+y+' H'+end,s.supply[k]);
+ });
+ if(inv)items.push('<button class="inverter-part" '+at(334,32,120,48)+' data-act="go:inv">'+icon('inv')+' Inverter</button>');
+ if(bat)items.push('<button class="battery-part" '+at(cx-134,cy-134,268,291)+' data-act="go:system" aria-label="House battery '+s.soc+' percent, open system layout"><span class="soc-dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="none" stroke="#404b44" stroke-width="12"/><circle cx="100" cy="100" r="93" fill="none" stroke="#60a475" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="'+s.soc+' 100" opacity="'+(s.soc?1:0)+'" transform="rotate(-90 100 100)"/></svg><b>'+s.soc+'<em>%</em></b></span><strong>House battery ›</strong></button>');
+ if(bat)items.push('<div class="ttg-corner"><span>TTG · '+(s.net>0?'Until full':s.net<0?'Remaining':'Idle')+'</span><b>'+s.ttg.replace(/ to full$| left$/,'')+'</b></div>');
+ if(inv&&bat)wire('M394 80 V125',s.supply.shore+(bus.highPV?s.supply.ev:0)-s.ac);
+ for(const k of ['ac','dc']){
+  if(!bus[k].length)continue;
+  const ac=k==='ac',y=ac?56:cy;
+  tile(k,k.toUpperCase()+' loads',s[k],'go:'+k,625,ac?109:321,202);
+  if(ac?inv:bat)wire('M'+(ac?454:527)+' '+y+' H625',s[k]);
+ }
+ const frame=items[0]?.startsWith('<div class="assembly"')?items.shift():'';
+ return '<div class="roles"><span>Inputs</span><span></span><span>Loads</span></div><div class="network grouped review hero-flow">'+frame+'<svg class="lines" viewBox="0 0 814 432">'+paths.join('')+'</svg>'+items.join('')+'</div>';
+}
+function systemPage(){
+ return hdr('System layout',btn('go:home','‹ Overview'))+'<section class="flow-board customer-flow">'+(total()?chart(state()):zero('No devices online'))+'</section>';
+}
+function chart(s,overview=false){
+ const nodes={},lines=[];
+ function add(k,x,y,w,h,name,detail,act){nodes[k]={x,y,w,h,name,detail,act}}
+ if(s.shore)add('shore',81,49,134,62,'Shore power',s.supply.shore+' W','src:shore');
+ if(s.ev)add('ev',81,131,134,62,bus.highPV?'Solar':'EV charger',s.supply.ev+' W','src:ev');
+ if(s.solar)add('sun',81,238,134,62,'Solar',s.supply.sun+' W','src:sun');
+ if(s.alt)add('alt',81,320,134,62,'Alternator',s.supply.alt+' W','src:alt');
+ const converted=s.supply.shore+(bus.highPV?s.supply.ev:0);
+ if(bus.inv.length)add('inv',259,90,146,76,overview?'AC power':bus.inv.some(i=>bus.models[i]!==3)?'Inverter / charger':'Inverter','','go:inv');
+ if(bus.conv.length)add('conv',266,274,146,70,overview?'Charge input':'DC/DC','','go:conv');
+ if(bus.bat.length)add('bat',497,259,196,150,'House battery',s.status,overview?'go:system':'go:bat');
+ for(const k of ['ac','dc'])if(bus[k].length)add(k,716,k==='ac'?90:259,160,68,k.toUpperCase()+' loads',s[k]+' W','go:'+k);
+ function link(a,b,d,w){if(nodes[a]&&nodes[b])lines.push(flowLine(d,w))}
+ link('shore','inv','M148 49 C170 49 164 75 186 75',s.supply.shore);
+ if(bus.highPV)link('ev','inv','M148 131 H165 Q177 131 186 113',s.supply.ev);else link('ev','bat','M148 131 H370 Q387 131 387 148 V180 Q387 191 399 191',s.supply.ev);
+ link('inv','ac','M332 90 H636',s.ac);
+ // The AC load output and the bidirectional DC terminal are separate ports.
+ link('inv','bat','M304 128 V202 Q304 216 318 216 H399',converted-s.ac);
+ if(nodes.inv&&nodes.bat)lines.push('<text x="315" y="199" fill="#bdc1c6" font-size="12">DC</text>');
+ if(nodes.inv&&nodes.ac)lines.push('<text x="364" y="81" fill="#bdc1c6" font-size="12">AC</text>');
+ link('sun','conv','M148 238 C172 238 169 259 193 259',s.supply.sun);
+ link('alt','conv','M148 320 C172 320 169 290 193 290',s.supply.alt);
+ link('conv','bat','M339 274 H399',s.supply.sun+s.supply.alt);
+ link('bat','dc','M595 259 H636',s.dc);
+ const housing=(nodes.conv||nodes.bat||nodes.inv)?'<div class="housing"><strong>Our system</strong></div>':'';
+ return '<div class="roles"><span>Inputs</span><span></span><span>Loads</span></div><div class="network grouped">'+housing+'<svg class="lines" viewBox="0 0 814 375">'+lines.join('')+'</svg>'+Object.entries(nodes).map(([k,n])=>'<button data-act="'+n.act+'" style="left:'+100*n.x/814+'%;top:'+100*n.y/375+'%;width:'+n.w+'px;height:'+n.h+'px" class="station '+(k==='bat'?'battery-hub':k==='conv'?'converter':'')+'">'+(k==='bat'?'<span class="pack-symbol" aria-hidden="true"><i style="width:'+s.soc+'%"></i><b>'+s.soc+'%</b></span><strong>House battery</strong>'+(overview?'<small>System details ›</small>':''):icon(k)+'<span><strong>'+n.name+'</strong>'+(n.detail?'<small>'+n.detail+'</small>':'')+'</span>')+'</button>').join('')+'</div>';
+}
+function branch(k,id){
+ const s=state(),ids=bus[k];if(!ids.length)return '';
+ const count=id?ids.length:1,left=[],right=[],center=displayType(k)+(id?' '+id:'');
+ function add(side,on,key,name,w){if(on)side.push({key,name,w})}
+ if(k==='bat'){
+  add(left,s.ev&&!bus.highPV,bus.highPV?'sun':'ev',bus.highPV?'Solar':'EV charger',s.supply.ev/count);
+  add(left,bus.conv.length,'conv','DC/DC',(s.supply.sun+s.supply.alt)/count);add(left,bus.inv.length,'inv','Inverter',(s.supply.shore+(bus.highPV?s.supply.ev:0)-s.ac)/count);add(right,bus.dc.length,'dc','DC loads',s.dc/count);
+ }else{
+  const ac=k==='ac';add(left,ac?bus.inv.length:bus.bat.length,ac?'inv':'bat',ac?'Inverter':'Battery bank',s[k]);add(right,true,k,ac?'AC loads':'DC loads',s[k]);
+ }
+ const paths=[];
+ function side(list,l){return list.map((e,i)=>{const y=list.length===1?47:list.length===3?[15,47,79][i]:[24,70][i],x=l?16:588;
+ paths.push(flowLine(l?'M211 '+y+' C255 '+y+' 245 47 290 47':'M516 47 C559 47 546 '+y+' 588 '+y,e.w));
+ return '<span class="endpoint" style="left:'+x+'px;top:'+y+'px">'+icon(e.key)+'<span>'+e.name+'</span><b>'+Math.round(Math.abs(e.w))+' W</b></span>'}).join('')}
+ const ends=side(left,true)+side(right,false);
+ return '<section class="branch"><div class="branch-head"><strong>Energy flow</strong><small>'+(id?'Unit '+id:'System total')+'</small></div><div class="rails"><svg class="lines" viewBox="0 0 814 94">'+paths.join('')+'</svg>'+ends+'<span class="junction">'+icon(k)+center+'</span></div></section>';
+}
+let held={dc:[],ac:[]};
+const chosenIcons=read('pdu-channel-icons',{})||{};
+const iconChoices={lamp:'Light',pendant:'Pendant light',pump:'Water pump',fan:'Fan',awning:'Awning',usb:'USB',fridge:'Fridge',aux:'Auxiliary',outlet:'AC outlet',heater:'Water heater',cooler:'Air conditioner',stove:'Stove',microwave:'Microwave'};
+const wattHours={};
+let meterTime=performance.now(),detailChannel=null;
+function meterTick(now=performance.now()){
+ const hours=(now-meterTime)/3600000;
+ meterTime=now;
+ for(const port of sources)for(const id of matches(port)){
+ const key=portKey(port,id);sourceEnergy[key]=(sourceEnergy[key]||0)+hours*portWatts(port,id)}
+ const wh=document.querySelector('#source-wh');if(wh)wh.textContent=(sourceEnergy[wh.dataset.key]||0).toFixed(2);
+ const snapshot=state();
+ for(const k of ['dc','ac'])for(const id of bus[k])channels[k+id].forEach((_,j)=>{
+  const key=k+id+'-'+j;
+  wattHours[key]=(wattHours[key]||0)+measured(k,id,j,snapshot)*hours;
+ });
+}
+function loadW(k,id,j){return simulatedLoads[k+id+'-'+j]??channelWatts[k][j]}
+function rule(k,id,j){return rules[k+id+'-'+j]||{over:false,watts:k==='ac'?1200:150,soc:false,start:35,stop:25,shed:false,sleep:k==='dc'&&[0,1,3].includes(j),comfort:k==='dc'&&j===0}}
+function busBudgetView(k){
+ const used=state()[k],limit=budgets[k];
+ return '<details class="card guard"><summary>'+k.toUpperCase()+' load budget · '+used+' / '+limit+' W'+(used>limit?' · Over budget':'')+'</summary><form id="pdu-budget"><label>Shared '+k.toUpperCase()+' limit (W) <input name="limit" type="number" min="1" max="99999" required value="'+limit+'"></label> <button>Save limit</button></form></details>';
+}
+function protectionView(k,id,j){
+ const key=k+id+'-'+j,r=rule(k,id,j),event=eventsByChannel[key];
+ const check=(n,title)=>'<label><input type="checkbox" name="'+n+'" '+(r[n]?'checked':'')+'> '+title+'</label>';
+ const num=(n,v,min,max)=>'<input type="number" required name="'+n+'" min="'+min+'" max="'+max+'" value="'+v+'">';
+ return '<section class="card settings guard"><div class="between"><h3>Channel protection</h3>'+btn('ch:'+k+':'+id+':'+j,pending.has(key)?'Pending…':channels[k+id][j]?'Turn off':'Turn on')+'</div>'+
+ (event?'<p class="note" role="status">'+esc(event.reason)+' '+(event.trip?btn('reset-trip','Reset trip'):'')+'</p>':'')+
+ '<form id="protection"><div class="guard-row">'+check('over','Overload trip')+'<label>Above '+num('watts',r.watts,1,99999)+' W</label></div>'+
+ '<div class="guard-row">'+check('soc','Battery reserve')+'<label>Start above '+num('start',r.start,1,99)+'%</label><label>Stop below '+num('stop',r.stop,1,98)+'%</label></div>'+
+ '<div class="guard-row">'+check('shed','Allow this load to be shed')+'</div><div class="guard-row">'+check('sleep','Force off in Sleep mode')+check('comfort','Turn on when entering Comfort')+'</div><button>Save protection</button></form></section>'+
+ '<details class="card guard"><summary>Test this channel</summary><form id="pdu-test"><label>Battery SOC (%) '+num('soc',simulatedSystemSoc,0,100)+'</label> <label>Connected load (W) '+num('load',loadW(k,id,j),0,99999)+'</label> <button>Simulate</button></form></details>';
+}
+function applyPduForm(f){
+ const k=page;if(busy||!['dc','ac'].includes(k))return;
+ const data=new FormData(f);const n=key=>Number(data.get(key));
+ if(f.id==='pdu-budget'){budgets[k]=n('limit');save('pdu-budgets-v1',budgets)}
+ else{
+ if(!detailChannel||!bus[k].includes(detailChannel.id))return;
+ const key=detailChannel.key;
+ if(f.id==='protection'){
+ if(data.has('soc')&&n('stop')>=n('start')){const el=f.elements.stop;el.setCustomValidity('Stop must be below the start threshold.');el.reportValidity();f.oninput=()=>el.setCustomValidity('');return}
+ rules[key]={over:data.has('over'),soc:data.has('soc'),shed:data.has('shed'),sleep:data.has('sleep'),comfort:data.has('comfort'),watts:n('watts'),start:n('start'),stop:n('stop')};save('pdu-rules-v1',rules);
+ }else{meterTick();simulatedSystemSoc=n('soc');simulatedLoads[key]=n('load')}
+ }
+ meterTick();notice=f.id==='pdu-test'?'Simulation updated.':'Saved.';enforcePdu();render();
+}
+function enforcePdu(requested=null){
+ const messages=[];
+ for(const k of ['dc','ac']){
+ const rows=bus[k].flatMap(id=>channels[k+id].map((on,j)=>({id,j,key:k+id+'-'+j,on,r:rule(k,id,j)}))).filter(x=>x.on);
+ const snapshot=state();let used=snapshot[k];
+ function drop(x,reason,trip=false){
+ channels[k+x.id][x.j]=false;pending.delete(x.key);used-=x.w;x.on=false;eventsByChannel[x.key]={trip,reason};
+ messages.push(k.toUpperCase()+' '+x.id+' CH '+(x.j+1)+' · '+reason);
+ }
+ for(const x of rows){x.w=measured(k,x.id,x.j,snapshot);
+ if(x.r.over&&x.w>x.r.watts)drop(x,'Overload: '+x.w+' W exceeds '+x.r.watts+' W. Reset after checking the load.',true);
+ else if(cabinMode==='Sleep'&&x.r.sleep)drop(x,'Switched off by Sleep mode.');
+ else if(x.r.soc&&(!bus.bat.length||simulatedSystemSoc<x.r.stop))drop(x,bus.bat.length?'Battery below '+x.r.stop+'%.':'Battery SOC unavailable.');
+ }
+ const candidates=rows.filter(x=>x.on&&x.r.shed&&x.w>0).sort((a,b)=>b.w-a.w);
+ for(const x of candidates){if(used<=budgets[k])break;drop(x,'Load shed: '+used+' W exceeds the '+budgets[k]+' W budget.')}
+ const incoming=rows.find(x=>x.on&&x.key===requested);
+ if(used>budgets[k]&&incoming)drop(incoming,'Start blocked: insufficient power budget.');
+ if(used>budgets[k])messages.push(k.toUpperCase()+' over budget · no remaining eligible loads.');
+ }
+ if(messages.length)notice=messages.join('  ');
+}
+function channelPage(k,id,j){
+ const key=k+id+'-'+j,choice=chosenIcons[key]||channelIcons[k][j];
+ return hdr(labels[k]+' '+id+' · CH '+String(j+1).padStart(2,'0'),btn('go:'+k,'‹ Back'),esc(names[key]||(k==='dc'?namesDC:namesAC)[j]))+
+ '<div class="metrics">'+metric('Power',measured(k,id,j,state()),'W')+'<div class="card metric"><small>Energy this session</small><b><span id="channel-wh">'+(wattHours[key]||0).toFixed(3)+'</span> <em>Wh</em></b></div></div>'+
+ protectionView(k,id,j)+'<section class="card settings"><h3>Channel icon</h3><div class="icon-bank">'+Object.entries(iconChoices).map(([g,label])=>'<button aria-label="'+label+'" title="'+label+'" aria-pressed="'+(g===choice)+'" data-act="pick:'+g+'">'+icon(g)+'</button>').join('')+'</div></section>';
+}
+setInterval(()=>{
+ meterTick();
+ const out=document.querySelector('#channel-wh');
+ if(out&&detailChannel)out.textContent=(wattHours[detailChannel.key]||0).toFixed(3);
+},1000);
+function pdu(k){if(detailChannel&&bus[k].includes(detailChannel.id))return channelPage(k,detailChannel.id,detailChannel.j);const s=state();let ids=bus[k],visible=ids.length?[...new Set([...ids,...held[k]])].sort():[1,2],cnt=k==='dc'?8:6;let opened=ids.reduce((a,i)=>a+channels[k+i].filter(Boolean).length,0);
+return hdr(labels[k],scan(),ids.length?ids.length+' devices online · '+opened+' channels on':'No devices online')+busBudgetView(k)+branch(k,null)+visible.map(id=>{let ok=ids.includes(id);return '<div class="panel group"><div class="between"><h3>'+labels[k]+' '+id+'</h3><small><i class="dot '+(ok?'':'offdot')+'"></i>'+(ok?'Online':'Offline')+'</small></div><div class="tiles" style="grid-template-columns:repeat('+(cnt/2)+',1fr)">'+channels[k+id].map((v,j)=>{let title=names[k+id+'-'+j]||(k==='dc'?namesDC:namesAC)[j];const key=k+id+'-'+j,act=k+':'+id+':'+j,disabled=ok?'':' disabled';
+const label=esc(labels[k]+' '+id+' CH '+(j+1)+' '+title);
+return '<div class="pdu-channel '+(pending.has(key)?'waiting ': '')+(v&&ok?'on':'')+(ok&&eventsByChannel[key]?' flagged':'')+'"><button class="channel-data" aria-label="'+label+' details" data-act="inspect-ch:'+act+'"'+disabled+'>'+icon(chosenIcons[key]||channelIcons[k][j])+'<strong>'+(ok?measured(k,id,j,s)+' <small>W</small>':'—')+'</strong></button><button class="channel-toggle" aria-label="Toggle '+label+'" aria-pressed="'+(ok&&v)+'" data-act="ch:'+act+'"'+(pending.has(key)||busy?' disabled':disabled)+'><i></i></button></div>'}).join('')+'</div></div>'}).join('')}
+function device(k){let ids=entry?matches(entry):bus[k];if(unit&&!ids.includes(unit))unit=null;if(ids.length===1)unit=ids[0];let title=unit?displayType(k)+' '+unit:labels[k];
+let h=hdr(title,(unit&&ids.length>1?btn('list','All devices'):'')+scan(),unit?'Online':ids.length+' devices online');
+if(!ids.length)return h+'<div class="panel">'+zero('No '+(k==='bat'?'batteries':k==='inv'?'inverters':'DC/DC devices')+' online')+'</div>';
+h+=branch(k,unit);
+if(!unit)return h+'<div class="list unit-list">'+ids.map(id=>btn('unit:'+id,'<span>'+icon(k)+' &nbsp; '+displayType(k)+' '+id+'</span><span class="'+(k==='bat'&&alertDemo&&id===2?'note':'muted')+'">'+(k==='bat'&&alertDemo&&id===2?'Short circuit':'Online')+' ›</span>')).join('')+'</div>';
+let s=state(),id=unit;let fields=k==='bat'?[['Level',simulatedSystemSoc,'%'],['Pack voltage','52.4','V'],['Current',(s.net/52.4/ids.length).toFixed(1),'A'],['Capacity',200,'Ah'],['Max cell','3.31','V'],['Min cell','3.26','V']]:[];
+return h+'<div class="metrics">'+fields.map(v=>metric(...v)).join('')+'</div><div class="card settings between">Protection status <strong class="'+(alertDemo&&id===2?'note':'green')+'">'+(alertDemo&&id===2?'Short circuit':'Normal')+'</strong></div>'}
+function water(){return hdr('Water tanks')+'<div class="metrics" style="grid-template-columns:1fr 1fr">'+waters.map((t,i)=>'<form class="card settings" data-tank="'+i+'"><div class="between">'+icon('water')+'<b>'+waterPct[i]+'%</b></div><div class="row" style="margin-top:18px"><input aria-label="Tank name" required maxlength="20" value="'+esc(t)+'"><button>Rename</button></div></form>').join('')+'</div>'}
+function settings(){return hdr('Settings')+'<div class="card settings between"><div><b>Dashboard view</b><p class="sub">Remembered on this browser.</p></div><div class="seg">'+btn('mode:flow','Energy Flow',mode==='flow'?'sel':'')+btn('mode:simple','Simple',mode==='simple'?'sel':'')+'</div></div><div class="card settings between"><b>Device discovery</b>'+scan()+'</div><div class="card settings"><h3>PDU channel names</h3><form id="rename" class="row section"><select id="namech">'+['dc','ac'].flatMap(k=>bus[k].flatMap(id=>channels[k+id].map((_,j)=>'<option value="'+k+id+'-'+j+'">'+labels[k]+' '+id+' · CH '+(j+1)+'</option>'))).join('')+'</select><input id="newname" aria-label="Channel name" required maxlength="16" placeholder="Name"><button '+(!bus.dc.length&&!bus.ac.length?'disabled':'')+'>Rename</button></form></div>'}
+function render(){document.querySelector('nav').innerHTML=Object.entries(labels).filter(([k])=>page!=='home'||!['inv','conv'].includes(k)).map(([k,l])=>btn('go:'+k,icon(k)+l,'nav '+(page===k?'active':''))).join('');document.querySelector('#side').innerHTML='<i class="dot '+(!total()?'offdot':'')+'"></i>'+total()+' devices online';
+document.querySelector('main').innerHTML=(page==='system'?systemPage():page==='home'?home():page==='dc'||page==='ac'?pdu(page):page==='water'?water():page==='set'?settings():(['conv','inv'].includes(page)?equipment(page):device(page)))+(notice?'<div role="status" class="note">'+esc(notice)+'</div>':'');document.querySelector('.demo [data-act="scan"]').disabled=busy}
+function go(k,source=null){entry=source;tab='status';detailChannel=null;page=k;unit=null;held={dc:[],ac:[]};notice='';render()}
+function startScan(){if(busy)return;pending.clear();busy=true;notice='';let found=clone(draft);render();setTimeout(()=>{meterTick();let prev=bus;bus=found;enforcePdu();if(detailChannel&&!bus[page]?.includes(detailChannel.id))detailChannel=null;busy=false;if(['dc','ac'].includes(page))held[page]=prev[page].filter(i=>!bus[page].includes(i));if(unit&&bus[page]&&!bus[page].includes(unit)){notice=displayType(page)+' '+unit+' went offline.';unit=null}render()},550)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,k,id,j]=b.dataset.act.split(':');notice='';
+if(a==='scene'){selectScene(k)}
+else if(a==='all-loads'){showAllLoads=!showAllLoads;render()}
+else if(a==='reset-trip'&&detailChannel&&bus[page]?.includes(detailChannel.id)){delete eventsByChannel[detailChannel.key];notice='Trip reset. Channel remains off.';render()}
+else if(a==='inspect-ch'&&page===k&&bus[k].includes(+id)){meterTick();detailChannel={id:+id,j:+j,key:k+id+'-'+j};render()}
+else if(a==='pick'&&detailChannel&&iconChoices[k]){chosenIcons[detailChannel.key]=k;save('pdu-channel-icons',chosenIcons);render()}
+else if(a==='go')go(k);else if(a==='mode'){mode=k;save('mode',mode);render()}else if(a==='scan')startScan();else if(a==='unit'){unit=Number(k);tab='status';render()}else if(a==='list'){unit=null;render()}else if(a==='src'){go(target(k),k)}else if(a==='tab'){tab=k;render()}else if(a==='alarm'){entry=null;page='bat';unit=2;render()}else if(a==='power'&&bus.inv.includes(unit)){meterTick();running[unit]=!running[unit];enforcePdu();render()}else if(a==='ch'&&bus[k].includes(+id)){toggleChannel(k,+id,+j)}});
+document.addEventListener('submit',e=>{e.preventDefault();let f=e.target;if(['protection','pdu-budget','pdu-test'].includes(f.id)){applyPduForm(f);return}if(f.id==='device-settings'){applySettings(f);return}else if(f.id==='rename'){let key=document.querySelector('#namech').value,val=document.querySelector('#newname').value.trim();if(!key||!val)return;names[key]=val;save('names',names)}else if(f.dataset.tank!==undefined){let v=f.querySelector('input').value.trim();if(!v)return;waters[+f.dataset.tank]=v;save('water',waters)}notice='Saved';render()});
+function checks(){document.querySelector('#checks').innerHTML=Object.keys(limits).map(k=>'<fieldset><legend>'+labels[k]+'</legend>'+grids(k).map(i=>'<label><input type="checkbox" data-kind="'+k+'" value="'+i+'" '+(draft[k].includes(i)?'checked':'')+'>'+i+'</label>').join(' ')+'</fieldset>').join('')+'<fieldset><legend>DC input type</legend><label><input type="checkbox" data-flag="highPV" '+(draft.highPV?'checked':'')+'>High-voltage solar instead of EV</label></fieldset><fieldset><legend>Input valid</legend>'+sources.map(k=>'<label><input type="checkbox" data-flag="'+k+'" '+(draft[k]?'checked':'')+'>'+(k==='ev'&&draft.highPV?'Solar (high voltage)':srcNames[k])+'</label>').join(' ')+'</fieldset><label><input type="checkbox" data-flag="idle" '+(draft.idle?'checked':'')+'>Zero power</label><label><input type="checkbox" id="fault" '+(alertDemo?'checked':'')+'>Battery 2 alarm</label>'+demoOptions()}
+document.querySelector('#preset').onchange=e=>{draft=profile(e.target.value);checks()};document.querySelector('#checks').onchange=e=>{let t=e.target;if(t.id==='fault'){alertDemo=t.checked;render();return}document.querySelector('#preset').value='custom';if(t.dataset.kind){let k=t.dataset.kind;draft[k]=t.checked?[...new Set([...draft[k],+t.value])].sort():draft[k].filter(i=>i!==+t.value)}else if(t.dataset.flag){draft[t.dataset.flag]=t.checked;if(t.dataset.flag==="highPV")checks()}};
+document.querySelector('#checks').addEventListener('change',e=>{
+ const t=e.target;if(t.dataset.model){draft.models[+t.dataset.model]=+t.value}
+ if(t.dataset.port){const ids=draft.ports[t.dataset.port];draft.ports[t.dataset.port]=t.checked?[...new Set([...ids,+t.value])]:ids.filter(id=>id!==+t.value)}
+ if(t.id==='bms-mode')draft.bms=t.value;
+});
+
+let entry=null,tab='status';
+const sourceEnergy={},pending=new Map();
+function toggleChannel(k,id,j){
+ const key=k+id+'-'+j;
+ if(busy||pending.has(key))return;
+ const ticket={},value=!channels[k+id][j];pending.set(key,ticket);render();
+ setTimeout(()=>{if(pending.get(key)!==ticket)return;pending.delete(key);
+ if(bus[k].includes(id)){meterTick();const r=rule(k,id,j);
+ if(value&&eventsByChannel[key]?.trip)notice='Overload trip. Open channel details to reset.';
+ else if(value&&cabinMode==='Sleep'&&r.sleep)notice='Off during Sleep mode.';
+ else if(value&&r.soc&&(!bus.bat.length||simulatedSystemSoc<=r.start))notice='Start blocked · battery must be above '+r.start+'%.';
+ else{delete eventsByChannel[key];channels[k+id][j]=value;enforcePdu(value?key:null)}}render()},220);
+}
+function target(k){return k==='shore'||(k==='ev'&&bus.highPV)?'inv':k==='ev'?'bat':'conv'}
+function matches(k){
+ if(!bus[k])return [];
+ const group=target(k);
+ if(group==='bat')return bus.bat;
+ return bus[group].filter(id=>bus.ports[k].includes(id)&&(group!=='inv'||(k==='ev'?bus.models[id]===2:bus.models[id]!==3)));
+}
+const samples={shore:[640,380,490,720],ev:[560,360,420,510],sun:[420,260,375,310],alt:[280,225,195,240]};
+function portWatts(k,id){if(bus.idle)return 0;
+ if(k==='alt'||k==='sun'){
+ const caps={alt:setting('conv',id,'alternator'),sun:setting('conv',id,'solarCharge')};
+ for(const p of ['alt','sun'])if(!matches(p).includes(id))caps[p]=0;
+ const first=setting('conv',id,'priority'),budget=Math.min(setting('conv',id,'lithium'),chargeBudget('conv',id));
+ const preferred=first===0?'alt':'sun';
+ const amps=first===2?Math.min(1,budget/(caps.alt+caps.sun||1))*caps[k]:k===preferred?Math.min(caps[k],budget):Math.min(caps[k],Math.max(0,budget-caps[preferred]));
+ return Math.round(amps*52.4)}
+ if(k==='ev'&&bus.highPV)return Math.min(samples.ev[id-1],Math.round(185*setting('inv',id,'pvLimit')),Math.round(52.4*chargeBudget('inv',id)),Math.round(52.4*setting('inv',id,'dcLimit')));
+ return samples[k][id-1]||0}
+function demoOptions(){
+ const models=grids('inv').map(id=>'<label>Unit '+id+' <select data-model="'+id+'">'+Object.entries(kinds).map(([n,name])=>'<option value="'+n+'" '+(+n===draft.models[id]?'selected':'')+'>'+name+'</option>').join('')+'</select></label>').join('');
+ const ports=sources.filter(k=>k!=='ev'||draft.highPV).map(k=>'<fieldset><legend>'+(k==='ev'?'High-voltage PV':srcNames[k])+' · connected units</legend>'+grids('inv').map(id=>'<label><input type="checkbox" data-port="'+k+'" value="'+id+'" '+(draft.ports[k].includes(id)?'checked':'')+'>'+id+'</label>').join(' ')+'</fieldset>').join('');
+ return '<fieldset><legend>Inverter models</legend>'+models+'</fieldset>'+ports+'<fieldset><legend>Battery charge control</legend><select id="bms-mode">'+Object.entries({managed:'BMS · 30 A system budget',local:'Local control',blocked:'BMS · charge disabled'}).map(([k,l])=>'<option value="'+k+'" '+(draft.bms===k?'selected':'')+'>'+l+'</option>').join('')+'</select></fieldset>';
+}
+const fieldDefs={
+ acLimit:['Shore input current','A',1,32,16],dcLimit:['Battery charge current','A',0,60,50],
+ acLow:['AC input minimum','V',170,235,190],acHigh:['AC input maximum','V',215,270,255],
+ targetV:['Charge target','V',48,58,56],tail:['Charge termination current','A',1,12,3],
+ pvLimit:['PV input current limit','A',1,20,12],cut:['Low battery shutdown','V',40,52,44],recover:['Restart voltage','V',44,56,48],
+ eco:['ECO mode','',0,1,0],assist:['PowerAssist','',0,1,1],
+ alternator:['Alternator charge current','A',0,80,80],solarCharge:['Solar charge current','A',0,80,80],reverseLimit:['Reverse charge current','A',0,80,0],priority:['Input priority','',0,2,2],lithium:['Lithium charge current','A',0,80,80],
+ reverseOn:['Reverse charge start','V',44,58,54],reverseOff:['Reverse charge stop','V',40,56,50]
+};
+function chargeBudget(k,id){
+ if(!bus.bat.length||bus.bms==='blocked')return 0;
+ if(bus.bms==='local')return k==='conv'?80:60;
+ const ids=activeChargers();return ids.includes(k+id)?Math.floor(30/ids.length):0
+}
+function portKey(k,id){return k==='ev'?(bus.highPV?'hv':'ev')+id:k+id}
+function fieldsFor(k,id){
+ if(entry==='sun')return ['solarCharge','priority'];
+ if(entry==='alt')return ['alternator','priority','reverseLimit'];
+ if(entry==='ev'&&bus.highPV)return ['pvLimit'];
+ if(k==='conv')return ['alternator','solarCharge','priority','lithium','reverseLimit','reverseOn','reverseOff'];
+ const model=bus.models[id];if(model===3)return ['cut','recover','eco'];
+ return ['acLimit','dcLimit','acLow','acHigh',...(bus.bms==='local'?['targetV','tail']:[]),...(model===2?['pvLimit']:[]),...(model===4?['assist']:[])];
+}
+function setting(k,id,f){return params[k+':'+id+':'+(k==='inv'?bus.models[id]:0)+':'+f]??fieldDefs[f][4]}
+function activeChargers(){return bus.inv.filter(i=>bus.models[i]!==3&&(matches('shore').includes(i)||(bus.highPV&&matches('ev').includes(i)))).map(i=>'inv'+i).concat(bus.conv.filter(i=>matches('sun').includes(i)||matches('alt').includes(i)).map(i=>'conv'+i))}
+function controlNote(k,id){
+ if(!bus.bat.length)return 'Battery offline · effective charge limit 0 A';
+ if(bus.bms==='blocked')return 'BMS has disabled charging · effective limit 0 A';
+ const ceiling=setting(k,id,k==='conv'?'lithium':'dcLimit');
+ if(bus.bms==='local')return 'Local charge control · current ceiling '+ceiling+' A';
+ const chargers=activeChargers(),budget=chargers.includes(k+id)?Math.floor(30/chargers.length):0;
+ return 'BMS / DVCC · target 56 V · allocated '+budget+' A · effective limit '+Math.min(ceiling,budget)+' A';
+}
+function settingsPanel(k,id){
+ const f=fieldsFor(k,id);
+ return '<form class="card settings" id="device-settings"><div class="fieldgrid">'+f.map(key=>{
+ const [label,u,min,max]=fieldDefs[key],v=setting(k,id,key);
+ const input=key==='priority'?'<select style="width:155px" name="priority">'+['Alternator first','Solar first','Mixed'].map((name,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+name+'</option>').join('')+'</select>':max===1?'<select name="'+key+'"><option value="0">Off</option><option value="1" '+(v?'selected':'')+'>On</option></select>':'<input required type="number" step="'+(u==='V'?'0.1':'1')+'" min="'+min+'" max="'+max+'" value="'+v+'" name="'+key+'">';
+ return '<label class="field"><span>'+label+' <small>'+u+'</small></span>'+input+'</label>'}).join('')+'</div>'+
+ (!entry&&(k==='conv'||bus.models[id]!==3)?'<p class="device-note">'+controlNote(k,id)+'</p>':'')+'<button>Save settings</button></form>';
+}
+function applySettings(form){
+ if(busy||!bus[page]?.includes(unit)||(entry&&!matches(entry).includes(unit)))return;
+ const values=Object.fromEntries(new FormData(form));
+ for(const [low,high] of [['acLow','acHigh'],['cut','recover'],['reverseOff','reverseOn']]){
+ if(low in values&&Number(values[low])>=Number(values[high])){const el=form.elements[low];el.setCustomValidity('Must be lower than '+fieldDefs[high][0]);el.reportValidity();el.oninput=()=>el.setCustomValidity('');return}
+ }
+ meterTick();for(const key of fieldsFor(page,unit))params[page+':'+unit+':'+(page==='inv'?bus.models[unit]:0)+':'+key]=Number(values[key]);
+ notice='Settings saved for '+displayType(page)+' '+unit;render();
+}
+function equipment(k){
+ const ids=entry?matches(entry):bus[k];
+ if(!ids.includes(unit))unit=null;if(ids.length===1)unit=ids[0];
+ const origin=entry?(entry==='ev'?'High-voltage solar':srcNames[entry]):'';
+ const sourceView=['alt','sun'].includes(entry)||(entry==='ev'&&bus.highPV);
+ const head=hdr(sourceView?origin:unit?displayType(k)+' '+unit:labels[k],(unit&&ids.length>1?btn('list','All matching units'):'')+scan(),[sourceView?'':origin,unit?(sourceView?displayType(k)+' '+unit:k==='inv'?kinds[bus.models[unit]]:'DC/DC charger'):ids.length+' online'].filter(Boolean).join(' · '));
+ if(!ids.length)return head+zero('No connected devices');
+ if(!unit)return head+'<div class="list unit-list">'+ids.map(id=>btn('unit:'+id,'<span>'+icon(k)+' '+displayType(k)+' '+id+'</span><span>'+(k==='inv'?kinds[bus.models[id]]:'DC/DC charger')+' ›</span>')).join('')+'</div>';
+ if(sourceView){
+ const v=entry==='sun'?38.6:entry==='alt'?28.4:185,w=portWatts(entry,unit),key=portKey(entry,unit);
+ return head+'<div class="metrics source-readings">'+metric('Input voltage',v,'V')+metric('Input current',(w/v).toFixed(1),'A')+metric('Power',w,'W')+metric('Energy this session','<span id="source-wh" data-key="'+key+'">'+(sourceEnergy[key]||0).toFixed(2)+'</span>','Wh')+'</div>'+settingsPanel(k,unit);
+ }
+ const tabs='<div class="seg device-tabs">'+btn('tab:status','Status',tab==='status'?'sel':'')+btn('tab:settings','Settings',tab==='settings'?'sel':'')+'</div>';
+ if(tab==='settings')return head+tabs+settingsPanel(k,unit);
+ const id=unit,s=state(),ports=sources.filter(p=>target(p)===k&&matches(p).includes(id));
+ const input=ports.reduce((v,p)=>v+portWatts(p,id),0);
+ // Route simulated AC loads to one available output at a time, using the discovery order.
+ const feeder=bus.inv.find(i=>matches('shore').includes(i)||running[i]);
+ const output=k==='inv'&&id===feeder?s.ac:0;
+ const battery=bus.bat.length?input-output:0;
+ const terminal=(name,watts)=>'<span class="terminal"><small>'+name+'</small><b>'+Math.abs(watts)+' <em>W</em></b></span>';
+ const flow='<div class="card machine-flow">'+terminal('Input',input)+'<i>→</i><span class="machine-node">'+icon(k)+' '+displayType(k)+' '+id+'</span><div class="machine-ports"><div><i>'+(battery<0?'←':'→')+'</i>'+terminal(!bus.bat.length?'Battery offline':battery<0?'From battery':'To battery',battery)+'</div>'+(k==='inv'?'<div><i>→</i>'+terminal('AC loads',output)+'</div>':'')+'</div></div>';
+ const readings=ports.map(p=>metric(p==='ev'?'High-voltage solar':srcNames[p],portWatts(p,id),'W'));
+ if(k==='conv'||bus.models[id]===2){const pv=k==='conv'?'sun':'ev',v=ports.includes(pv)?(k==='conv'?38.6:185):0;readings.push(metric('PV voltage',v,'V'),metric('PV current',v?(portWatts(pv,id)/v).toFixed(1):0,'A'))}
+ if(k==='inv'&&bus.models[id]!==3)readings.push(metric('AC input voltage',ports.includes('shore')?230:0,'V'));
+ readings.push(metric('Battery voltage',bus.bat.length?'52.4':'—','V'));
+ return head+tabs+flow+'<div class="metrics">'+readings.join('')+'</div>'+(k==='inv'?'<div class="card settings between"><strong>Inverter output</strong>'+btn('power',running[id]?'Turn off':'Turn on')+'</div>':'');
+}
+
+new ResizeObserver(([e])=>document.querySelector('.screen').style.transform='scale('+e.contentRect.width/1024+')').observe(document.querySelector('.viewport'));checks();enforcePdu();render();
+</script></html>
